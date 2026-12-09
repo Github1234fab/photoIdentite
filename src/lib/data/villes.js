@@ -84,10 +84,10 @@ export const villesSEO = {
 		localContext: 'Depuis Craponne, rejoignez le studio de Thurins en 11 minutes seulement. Bénéficiez d\'une prestation sur rendez-vous sans attente et d\'une vérification rigoureuse des normes OACI.'
 	},
 	'duerne': { 
-		slug: 'duerne', name: 'Duerne', prep: 'à', prepArticle: 'à Duerne', cp: '69850',
+		slug: 'duerne', name: 'Duerne', prep: 'à', prepArticle: 'à Duerne', cp: '69850', isPriority: true, dist: '16 min',
 		routeInfo: 'Trajet par Saint-Martin-en-Haut puis descente vers Thurins.',
 		mairieRecueil: 'Mairie de Saint-Martin-en-Haut',
-		localContext: 'Studio de référence dans les Monts du Lyonnais pour Duerne.'
+		localContext: 'Studio de référence dans les Monts du Lyonnais pour les habitants de Duerne. Photos d\'identité et e-photos ANTS conformes en 5 minutes sur rendez-vous.'
 	},
 	'francheville': { 
 		slug: 'francheville', name: 'Francheville', prep: 'à', prepArticle: 'à Francheville', cp: '69340',
@@ -96,10 +96,10 @@ export const villesSEO = {
 		localContext: 'Fuyez les embouteillages du centre métropolitain en venant à Thurins.'
 	},
 	'grezieu-la-varenne': { 
-		slug: 'grezieu-la-varenne', name: 'Grézieu-la-Varenne', prep: 'à', prepArticle: 'à Grézieu-la-Varenne', cp: '69290',
-		routeInfo: 'Accès rapide par Vaugneray ou Brindas.',
+		slug: 'grezieu-la-varenne', name: 'Grézieu-la-Varenne', prep: 'à', prepArticle: 'à Grézieu-la-Varenne', cp: '69290', isPriority: true, dist: '9 min',
+		routeInfo: 'Accès rapide par Vaugneray ou Brindas en moins de 10 minutes.',
 		mairieRecueil: 'Mairie de Craponne ou Vaugneray',
-		localContext: 'Idéal pour Grézieu-la-Varenne, à moins de 10 minutes du studio.'
+		localContext: 'Idéal pour les habitants de Grézieu-la-Varenne, à moins de 10 minutes du studio de Thurins. Prise de vue professionnelle garantie 100% conforme ANTS et OACI.'
 	},
 	'grigny': { 
 		slug: 'grigny', name: 'Grigny', prep: 'à', prepArticle: 'à Grigny', cp: '69520',
@@ -162,16 +162,16 @@ export const villesSEO = {
 		localContext: 'Accueil personnalisé sur RDV à quelques minutes de Brignais.'
 	},
 	'pollionnay': { 
-		slug: 'pollionnay', name: 'Pollionnay', prep: 'à', prepArticle: 'à Pollionnay', cp: '69290',
-		routeInfo: 'Descente par Vaugneray puis D311 vers Thurins.',
+		slug: 'pollionnay', name: 'Pollionnay', prep: 'à', prepArticle: 'à Pollionnay', cp: '69290', isPriority: true, dist: '12 min',
+		routeInfo: 'Descente par Vaugneray puis D311 vers Thurins en 12 minutes.',
 		mairieRecueil: 'Mairie de Vaugneray',
-		localContext: 'Idéal pour le canton de Vaugneray et Pollionnay.'
+		localContext: 'Idéal pour le canton de Vaugneray et les habitants de Pollionnay. Photos officielles et e-photos ANTS sur rendez-vous sans attente.'
 	},
 	'rontalon': { 
-		slug: 'rontalon', name: 'Rontalon', prep: 'à', prepArticle: 'à Rontalon', cp: '69510',
+		slug: 'rontalon', name: 'Rontalon', prep: 'à', prepArticle: 'à Rontalon', cp: '69510', isPriority: true, dist: '5 min',
 		routeInfo: 'Commune voisine ! Descente directe sur Thurins en 5 minutes.',
 		mairieRecueil: 'Mairie de Mornant ou Vaugneray',
-		localContext: 'Rontalonnais, le studio est situé juste au bas de la commune.'
+		localContext: 'Rontalonnais, le studio est situé juste au bas de la commune, à 5 minutes. Photos d\'identité, passeport et e-photo ANTS avec stationnement gratuit devant le studio.'
 	},
 	'saint-genis-laval': { 
 		slug: 'saint-genis-laval', name: 'Saint-Genis-Laval', prep: 'à', prepArticle: 'à Saint-Genis-Laval', cp: '69230',
@@ -180,10 +180,10 @@ export const villesSEO = {
 		localContext: 'Évitez les cabines automatiques souvent en panne dans les galeries marchandes de St-Genis. Bénéficiez d\'un rendu professionnel garanti à Thurins.'
 	},
 	'saint-laurent-dagny': { 
-		slug: 'saint-laurent-dagny', name: "Saint-Laurent-d'Agny", prep: 'à', prepArticle: "à Saint-Laurent-d'Agny", cp: '69440',
+		slug: 'saint-laurent-dagny', name: "Saint-Laurent-d'Agny", prep: 'à', prepArticle: "à Saint-Laurent-d'Agny", cp: '69440', isPriority: true, dist: '7 min',
 		routeInfo: 'Accès direct par Soucieu-en-Jarrest en 7 minutes.',
 		mairieRecueil: 'Mairie de Mornant',
-		localContext: 'Proximité immédiate pour Saint-Laurent-d\'Agny.'
+		localContext: 'Proximité immédiate pour les habitants de Saint-Laurent-d\'Agny. Réalisez vos photos d\'identité et e-photos ANTS en 5 minutes au studio de Thurins.'
 	},
 	'saint-martin-en-haut': { 
 		slug: 'saint-martin-en-haut', name: 'Saint-Martin-en-Haut', prep: 'à', prepArticle: 'à Saint-Martin-en-Haut', cp: '69850', isPriority: true, dist: '14 min',
@@ -198,10 +198,10 @@ export const villesSEO = {
 		localContext: 'Studio photo de proximité pour Saint-Sorlin.'
 	},
 	'saint-symphorien-sur-coise': { 
-		slug: 'saint-symphorien-sur-coise', name: 'Saint-Symphorien-sur-Coise', prep: 'à', prepArticle: 'à Saint-Symphorien-sur-Coise', cp: '69590',
-		routeInfo: 'Accès par Saint-Martin-en-Haut puis D311.',
+		slug: 'saint-symphorien-sur-coise', name: 'Saint-Symphorien-sur-Coise', prep: 'à', prepArticle: 'à Saint-Symphorien-sur-Coise', cp: '69590', isPriority: true, dist: '18 min',
+		routeInfo: 'Accès direct par Saint-Martin-en-Haut puis D311.',
 		mairieRecueil: 'Mairie de Saint-Symphorien-sur-Coise',
-		localContext: 'Spécialiste de la photo officielle pour le bassin de la Coise.'
+		localContext: 'Spécialiste de la photo officielle et e-photo ANTS pour le bassin de la Coise et les habitants de Saint-Symphorien-sur-Coise. Conformité garantie en mairie.'
 	},
 	'sainte-consorce': { 
 		slug: 'sainte-consorce', name: 'Sainte-Consorce', prep: 'à', prepArticle: 'à Sainte-Consorce', cp: '69280',
@@ -262,13 +262,11 @@ export const mainStudioVille = villesSEO['thurins'];
  */
 export const nearestPriorityCityMap = {
 	// Proches Thurins (Studio principal)
-	'rontalon': 'thurins',
 	'yzeron': 'thurins',
 
 	// Proches Mornant
 	'beauvallon': 'mornant',
 	'chaussan': 'mornant',
-	'saint-laurent-dagny': 'mornant',
 	'saint-sorlin': 'mornant',
 
 	// Proches Soucieu-en-Jarrest
@@ -289,20 +287,16 @@ export const nearestPriorityCityMap = {
 	'bessenay': 'vaugneray',
 	'chevinay': 'vaugneray',
 	'courzieu': 'vaugneray',
-	'pollionnay': 'vaugneray',
 
 	// Proches Craponne
 	'francheville': 'craponne',
-	'grezieu-la-varenne': 'craponne',
 	'marcy-letoile': 'craponne',
 	'sainte-consorce': 'craponne',
 	'sainte-foy-les-lyon': 'craponne',
 
 	// Proches Saint-Martin-en-Haut
 	'aveize': 'saint-martin-en-haut',
-	'duerne': 'saint-martin-en-haut',
-	'la-chapelle-sur-coise': 'saint-martin-en-haut',
-	'saint-symphorien-sur-coise': 'saint-martin-en-haut'
+	'la-chapelle-sur-coise': 'saint-martin-en-haut'
 };
 
 /**

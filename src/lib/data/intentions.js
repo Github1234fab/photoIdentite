@@ -26,7 +26,7 @@ export const intentionsSEO = {
 		slug: 'photo-carte-identite',
 		name: 'Photo d\'identité & E-photo ANTS',
 		keyword: 'photo d\'identité e-photo ANTS',
-		description: 'Photos d\'identité officielles et e-photos ANTS conformes pour carte d\'identité, passeport et permis de conduire, avec validation garantie en mairie.'
+		description: 'Photos d\'identité officielles et e-photos ANTS conformes pour carte d\'identité, passeport, permis de conduire, titre de séjour et carte Vitale (sécurité sociale), avec validation garantie en mairie.'
 	},
 	'photo-permis-de-conduire': {
 		slug: 'photo-permis-de-conduire',

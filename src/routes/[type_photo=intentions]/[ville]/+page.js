@@ -46,12 +46,12 @@ export function load({ params }) {
 
 	if (typePhoto === 'photo-carte-identite') {
 		title = isMainStudio
-			? `Photo d'identité & E-photo ANTS à Thurins — Studio Photo Fabien Marceau`
-			: `Photo d'identité & E-photo ANTS ${villeInfo.prepArticle} — Studio Thurins`;
+			? `Photographe Photo d'identité & E-photo ANTS à Thurins — Studio Fabien Marceau`
+			: `Photographe identité & E-photo ANTS ${villeInfo.prepArticle} — Studio Thurins`;
 
 		description = isMainStudio
-			? `Photos d'identité officielles et e-photos ANTS (permis, passeport, CNI) au studio photo de Thurins (69510). Prise de vue professionnelle garantie 100% conforme en 5 minutes.`
-			: `Photos d'identité et e-photos ANTS officielles conformes pour permis de conduire, passeport et carte d'identité. Studio à Thurins, à quelques minutes ${villeInfo.prep === 'à' ? 'de ' + villeInfo.name : 'd\'' + villeInfo.name}.`;
+			? `Photographe à Thurins (69510, Monts du Lyonnais) : photos d'identité conformes, e-photos ANTS (permis, passeport, CNI), spécialiste bébé & enfant. Prêt en 5 min.`
+			: `Photographe photo d'identité et e-photo ANTS (permis, passeport, CNI, bébé & enfant) au studio de Thurins, à quelques minutes ${villeInfo.prep === 'à' ? 'de ' + villeInfo.name : 'd\'' + villeInfo.name}.`;
 	} else {
 		title = `${intentionInfo.name} ${villeInfo.prepArticle} (${villeInfo.cp}) — Studio Thurins`;
 		description = `${intentionInfo.description} Réalisez vos photos officielles au studio photo de Thurins, à quelques minutes de ${villeInfo.name}.`;
