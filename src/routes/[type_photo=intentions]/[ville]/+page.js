@@ -50,8 +50,8 @@ export function load({ params }) {
 			: `Photographe identité & E-photo ANTS ${villeInfo.prepArticle} — Studio Thurins`;
 
 		description = isMainStudio
-			? `Photographe à Thurins (69510, Monts du Lyonnais) : photos d'identité conformes, e-photos ANTS (permis, passeport, CNI), spécialiste bébé & enfant. Prêt en 5 min.`
-			: `Photographe photo d'identité et e-photo ANTS (permis, passeport, CNI, bébé & enfant) au studio de Thurins, à quelques minutes ${villeInfo.prep === 'à' ? 'de ' + villeInfo.name : 'd\'' + villeInfo.name}.`;
+			? `Photographe à Thurins (69510, Monts du Lyonnais) : photos d'identité conformes, e-photos numériques ANTS (permis, titre de séjour, passeport, CNI), spécialiste bébé & enfant. Prêt en 5 min.`
+			: `Photographe photo d'identité et e-photo numérique ANTS (permis, titre de séjour, passeport, CNI, bébé & enfant) au studio de Thurins, à quelques minutes ${villeInfo.prep === 'à' ? 'de ' + villeInfo.name : 'd\'' + villeInfo.name}.`;
 	} else {
 		title = `${intentionInfo.name} ${villeInfo.prepArticle} (${villeInfo.cp}) — Studio Thurins`;
 		description = `${intentionInfo.description} Réalisez vos photos officielles au studio photo de Thurins, à quelques minutes de ${villeInfo.name}.`;

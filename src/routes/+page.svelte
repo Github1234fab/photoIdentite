@@ -17,7 +17,7 @@
 
 <svelte:head>
   <title>Photographe Photo d'identité Thurins & Monts du Lyonnais — Studio Fabien Marceau</title>
-  <meta name="description" content="Photographe professionnel à Thurins (Monts du Lyonnais, 69510) : photos d'identité conformes, e-photo ANTS (permis, passeport, CNI, visa), spécialiste bébé et enfant." />
+  <meta name="description" content="Photographe professionnel à Thurins (Monts du Lyonnais, 69510) : photos d'identité conformes, e-photo numérique ANTS (permis, titre de séjour, passeport, CNI, visa), spécialiste bébé et enfant." />
   <link rel="canonical" href="https://photo-identite-thurins.fr" />
 </svelte:head>
 
