@@ -14,10 +14,11 @@
     import: 'default'
   });
 
+  /** @type {string[]} */
   const artisticPhotos = Object.entries(portfolioModules)
     .filter(([path]) => !path.includes('13.42.22'))
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([, src]) => src);
+    .map(([, src]) => String(src));
 
   let currentSlide = $state(0);
   let isSliderPaused = $state(false);
@@ -39,6 +40,7 @@
     isLightboxOpen = false;
   }
 
+  /** @param {KeyboardEvent} event */
   function handleKeydown(event) {
     if (!isLightboxOpen) return;
     if (event.key === 'Escape') closeLightbox();
@@ -305,8 +307,15 @@
     role="dialog"
     aria-modal="true"
     aria-label="Aperçu agrandi du portfolio artistique"
-    onclick={closeLightbox}
+    tabindex="-1"
   >
+    <button
+      type="button"
+      class="lightbox-overlay-close"
+      onclick={closeLightbox}
+      aria-label="Fermer l'aperçu"
+    ></button>
+
     <button
       type="button"
       class="lightbox-close"
@@ -320,17 +329,14 @@
       <button
         type="button"
         class="lightbox-nav prev"
-        onclick={(e) => {
-          e.stopPropagation();
-          prevSlide();
-        }}
+        onclick={prevSlide}
         aria-label="Photo précédente"
       >
         <i class="fa-solid fa-chevron-left"></i>
       </button>
     {/if}
 
-    <div class="lightbox-content" onclick={(e) => e.stopPropagation()}>
+    <div class="lightbox-content">
       <img
         src={artisticPhotos[currentSlide]}
         alt="Portfolio artistique Fabien Marceau — photo {currentSlide + 1}"
@@ -343,10 +349,7 @@
       <button
         type="button"
         class="lightbox-nav next"
-        onclick={(e) => {
-          e.stopPropagation();
-          nextSlide();
-        }}
+        onclick={nextSlide}
         aria-label="Photo suivante"
       >
         <i class="fa-solid fa-chevron-right"></i>
@@ -574,7 +577,18 @@ padding: 10px;
     padding: 24px;
   }
 
+  .lightbox-overlay-close {
+    position: fixed;
+    inset: 0;
+    border: none;
+    background: transparent;
+    cursor: default;
+    z-index: 0;
+  }
+
   .lightbox-content {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -600,6 +614,7 @@ padding: 10px;
   .lightbox-close,
   .lightbox-nav {
     position: fixed;
+    z-index: 2;
     border: none;
     background: rgba(255, 255, 255, 0.14);
     color: #ffffff;
