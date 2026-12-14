@@ -1,14 +1,63 @@
 <!-- src/lib/components/Services.svelte -->
 <script>
+  import { onMount } from 'svelte';
   import { seoStore } from '$lib/stores/seoStore.svelte.js';
   import ephotoImg from '$lib/assets/e-photo_site.jpg';
   import identiteImg from '$lib/assets/identite.jpg';
   import enfantImg from '$lib/assets/enfant.jpg';
   import visaImg from '$lib/assets/visa_site.jpg';
   import linkedinImg from '$lib/assets/linkedin.jpg';
-   import domicile from '$lib/assets/domicile.jpg';
+  import domicile from '$lib/assets/domicile.jpg';
 
+  const portfolioModules = import.meta.glob('$lib/assets/Capture_Photo_fabienMarceau/*.png', {
+    eager: true,
+    import: 'default'
+  });
+
+  const artisticPhotos = Object.entries(portfolioModules)
+    .filter(([path]) => !path.includes('13.42.22'))
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([, src]) => src);
+
+  let currentSlide = $state(0);
+  let isSliderPaused = $state(false);
+  let isLightboxOpen = $state(false);
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + artisticPhotos.length) % artisticPhotos.length;
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % artisticPhotos.length;
+  }
+
+  function openLightbox() {
+    isLightboxOpen = true;
+  }
+
+  function closeLightbox() {
+    isLightboxOpen = false;
+  }
+
+  function handleKeydown(event) {
+    if (!isLightboxOpen) return;
+    if (event.key === 'Escape') closeLightbox();
+    else if (event.key === 'ArrowLeft') prevSlide();
+    else if (event.key === 'ArrowRight') nextSlide();
+  }
+
+  onMount(() => {
+    if (artisticPhotos.length <= 1) return;
+    const timer = setInterval(() => {
+      if (!isSliderPaused && !isLightboxOpen) {
+        nextSlide();
+      }
+    }, 4000);
+    return () => clearInterval(timer);
+  });
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <section class="services-section" id="services">
   <div class="container">
@@ -161,6 +210,70 @@
           </div>
         </div>
       </div>
+
+      <!-- Card 7: Artistique (Slider) -->
+      <div class="service-card">
+        <div
+          class="card-image-wrapper slider-wrapper"
+          role="region"
+          aria-label="Galerie photo artistique"
+          onmouseenter={() => (isSliderPaused = true)}
+          onmouseleave={() => (isSliderPaused = false)}
+        >
+          {#if artisticPhotos.length > 0}
+            <button
+              type="button"
+              class="slider-zoom-trigger"
+              onclick={openLightbox}
+              aria-label="Agrandir la photo {currentSlide + 1}"
+            >
+              <img
+                src={artisticPhotos[currentSlide]}
+                alt="Portfolio artistique Fabien Marceau — photo {currentSlide + 1}"
+                class="card-image slider-image"
+              />
+            </button>
+            {#if artisticPhotos.length > 1}
+              <button type="button" class="slider-btn prev" onclick={prevSlide} aria-label="Photo précédente">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" class="slider-btn next" onclick={nextSlide} aria-label="Photo suivante">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <div class="slider-dots">
+                {#each artisticPhotos as _, i}
+                  <button
+                    type="button"
+                    class="slider-dot {i === currentSlide ? 'active' : ''}"
+                    onclick={() => (currentSlide = i)}
+                    aria-label="Voir photo {i + 1}"
+                  ></button>
+                {/each}
+              </div>
+            {/if}
+          {/if}
+        </div>
+        <div class="card-body-content">
+          <div>
+            <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Artistique</h3>
+            <p class="subtitle">Portrait & Portfolio Studio</p>
+            <p class="description">Séance photo artistique sur mesure au studio : portrait créatif, mise en lumière soignée et retouche d'art.</p>
+          </div>
+          <div class="card-footer">
+            <div class="price-row">
+              <div class="price-block">
+                <span class="price-prefix">À partir de</span>
+                <span class="price">249 €</span>
+              </div>
+              <span class="terms">Sur mesure</span>
+            </div>
+            <a href="tel:0672901614" class="btn-card-rdv">
+              <i class="fa-solid fa-calendar-check"></i> Prendre RDV
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
 
     
@@ -185,6 +298,62 @@
     </div>
   </div>
 </section>
+
+{#if isLightboxOpen && artisticPhotos.length > 0}
+  <div
+    class="lightbox-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Aperçu agrandi du portfolio artistique"
+    onclick={closeLightbox}
+  >
+    <button
+      type="button"
+      class="lightbox-close"
+      onclick={closeLightbox}
+      aria-label="Fermer l'aperçu"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    {#if artisticPhotos.length > 1}
+      <button
+        type="button"
+        class="lightbox-nav prev"
+        onclick={(e) => {
+          e.stopPropagation();
+          prevSlide();
+        }}
+        aria-label="Photo précédente"
+      >
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+    {/if}
+
+    <div class="lightbox-content" onclick={(e) => e.stopPropagation()}>
+      <img
+        src={artisticPhotos[currentSlide]}
+        alt="Portfolio artistique Fabien Marceau — photo {currentSlide + 1}"
+        class="lightbox-img"
+      />
+      <span class="lightbox-counter">{currentSlide + 1} / {artisticPhotos.length}</span>
+    </div>
+
+    {#if artisticPhotos.length > 1}
+      <button
+        type="button"
+        class="lightbox-nav next"
+        onclick={(e) => {
+          e.stopPropagation();
+          nextSlide();
+        }}
+        aria-label="Photo suivante"
+      >
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    {/if}
+  </div>
+{/if}
 
 <style>
   .services-section {
@@ -357,10 +526,181 @@ padding: 10px;
     color: var(--primary-color);
   }
 
+  .price-block {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .price-prefix {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+
+  .slider-wrapper {
+    height: 300px;
+    padding: 0;
+    background-color: #0f172a;
+  }
+
+  .slider-zoom-trigger {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: zoom-in;
+  }
+
+  .slider-image {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .lightbox-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 24px;
+  }
+
+  .lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 90vw;
+    max-height: 90vh;
+  }
+
+  .lightbox-img {
+    max-width: 90vw;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+
+  .lightbox-counter {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .lightbox-close,
+  .lightbox-nav {
+    position: fixed;
+    border: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+
+  .lightbox-close:hover,
+  .lightbox-nav:hover {
+    background: var(--accent-color);
+  }
+
+  .lightbox-close {
+    top: 20px;
+    right: 20px;
+  }
+
+  .lightbox-nav {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox-nav.prev {
+    left: 20px;
+  }
+
+  .lightbox-nav.next {
+    right: 20px;
+  }
+
+  .slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(15, 23, 42, 0.65);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    z-index: 2;
+  }
+
+  .slider-btn:hover {
+    background-color: var(--accent-color);
+  }
+
+  .slider-btn.prev {
+    left: 10px;
+  }
+
+  .slider-btn.next {
+    right: 10px;
+  }
+
+  .slider-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+    background: rgba(15, 23, 42, 0.45);
+    padding: 5px 8px;
+    border-radius: 999px;
+  }
+
+  .slider-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+
+  .slider-dot.active {
+    background-color: #ffffff;
+    transform: scale(1.2);
+  }
+
   .terms {
     font-size: 0.8rem;
     color: var(--text-light);
     font-weight: 500;
+    white-space: nowrap;
   }
 
   .pricing-tips {
