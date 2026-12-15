@@ -545,7 +545,7 @@ padding: 10px;
   }
 
   .slider-wrapper {
-    height: 300px;
+    height: 320px;
     padding: 0;
     background-color: #0f172a;
   }
