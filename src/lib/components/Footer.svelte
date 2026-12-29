@@ -1,11 +1,20 @@
  <!-- src/lib/components/Footer.svelte -->
 
 <script>
-  import { villesSEO } from '$lib/data/villes.js';
+  import { villesSEO, nearestPriorityCityMap } from '$lib/data/villes.js';
   
-  // Séparer les 10 villes prioritaires et les autres
+  // Séparer les 16 villes prioritaires et les autres
   const priorityVilles = Object.values(villesSEO).filter(v => v.isPriority).sort((a, b) => a.name.localeCompare(b.name));
-  const secondaryVilles = Object.values(villesSEO).filter(v => !v.isPriority).sort((a, b) => a.name.localeCompare(b.name));
+  // Les communes secondaires n'ont pas de page dédiée : elles pointent vers la commune prioritaire la plus proche
+  // (évite 23 liens internes en redirection 301 vers /photo-carte-identite/<commune-secondaire>)
+  const secondaryVilles = Object.values(villesSEO)
+    .filter(v => !v.isPriority)
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map(v => ({
+      ...v,
+      targetSlug: nearestPriorityCityMap[v.slug] || 'thurins',
+      targetName: villesSEO[nearestPriorityCityMap[v.slug] || 'thurins']?.name || 'Thurins'
+    }));
   
   let showAllVilles = $state(false);
 </script>
@@ -45,7 +54,7 @@
       {#if showAllVilles}
         <div class="villes-list secondary-list">
           {#each secondaryVilles as ville}
-            <a href="/photo-carte-identite/{ville.slug}">{ville.name}</a>
+            <a href="/photo-carte-identite/{ville.targetSlug}" title="Voir la page du studio pour {ville.targetName}">{ville.name}</a>
           {/each}
         </div>
       {/if}

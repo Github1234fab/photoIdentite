@@ -7,13 +7,13 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" type="image/png" href="/favicon_studio.png" />
 	<script type="application/ld+json">
 		{
 			"@context": "https://schema.org",
 			"@type": ["LocalBusiness", "Photographer"],
 			"name": "Studio Photo Fabien Marceau",
-			"image": "https://gist.githubusercontent.com/Github1234fab/f41bd73e7b57d72e196c1b576654b37e/raw/logoIdidem_1024.png",
+			"image": "https://photo-identite-thurins.fr/portrait-fabien-marceau.jpg",
+			"logo": "https://photo-identite-thurins.fr/favicon-512.png",
 			"@id": "https://photo-identite-thurins.fr/#photographer",
 			"url": "https://photo-identite-thurins.fr",
 			"telephone": "+33672901614",

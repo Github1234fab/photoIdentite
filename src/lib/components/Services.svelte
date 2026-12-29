@@ -76,16 +76,18 @@
         </div>
         <div class="card-body-content">
           <div>
-            <div class="service-icon"><i class="fa-solid fa-signature"></i></div>
+            <div class="card-head">
+              <div class="service-icon"><i class="fa-solid fa-signature"></i></div>
+              <div class="price-tag">
+                <span class="price">16 €</span>
+                <span class="terms">Prêt en 5 min</span>
+              </div>
+            </div>
             <h3>e-Photo ANTS</h3>
             <p class="subtitle">Permis & Titre de séjour</p>
             <p class="description">Prise de vue + planche de 4 photos papier + transmission numérique signature ANTS.</p>
           </div>
           <div class="card-footer">
-            <div class="price-row">
-              <span class="price">16 €</span>
-              <span class="terms">Prêt en 5 min</span>
-            </div>
             <a href="tel:0672901614" class="btn-card-rdv">
               <i class="fa-solid fa-calendar-check"></i> Prendre RDV
             </a>
@@ -100,16 +102,18 @@
         </div>
         <div class="card-body-content">
           <div>
-            <div class="service-icon"><i class="fa-solid fa-passport"></i></div>
+            <div class="card-head">
+              <div class="service-icon"><i class="fa-solid fa-passport"></i></div>
+              <div class="price-tag">
+                <span class="price">15 €</span>
+                <span class="terms">Prêt en 5 min</span>
+              </div>
+            </div>
             <h3>Identité Officielle</h3>
             <p class="subtitle">Passeport, CNI, Carte Vitale</p>
             <p class="description">Prise de vue + planche de 6 photos papier officielles conformes aux critères mairie (Norme OACI).</p>
           </div>
           <div class="card-footer">
-            <div class="price-row">
-              <span class="price">15 €</span>
-              <span class="terms">Prêt en 5 min</span>
-            </div>
             <a href="tel:0672901614" class="btn-card-rdv">
               <i class="fa-solid fa-calendar-check"></i> Prendre RDV
             </a>
@@ -124,16 +128,18 @@
         </div>
         <div class="card-body-content">
           <div>
-            <div class="service-icon"><i class="fa-solid fa-baby-carriage"></i></div>
+            <div class="card-head">
+              <div class="service-icon"><i class="fa-solid fa-baby-carriage"></i></div>
+              <div class="price-tag">
+                <span class="price">19 €</span>
+                <span class="terms">Séance 30 min</span>
+              </div>
+            </div>
             <h3>Spécial Bébé & Enfant</h3>
             <p class="subtitle">Moins de 5 ans</p>
             <p class="description">Créneau dédié de 30 min. Prise de vue calme et patiente pour garantir la conformité.</p>
           </div>
           <div class="card-footer">
-            <div class="price-row">
-              <span class="price">19 €</span>
-              <span class="terms">Séance 30 min</span>
-            </div>
             <a href="tel:0672901614" class="btn-card-rdv">
               <i class="fa-solid fa-calendar-check"></i> Prendre RDV
             </a>
@@ -148,16 +154,18 @@
         </div>
         <div class="card-body-content">
           <div>
-            <div class="service-icon"><i class="fa-solid fa-plane-departure"></i></div>
+            <div class="card-head">
+              <div class="service-icon"><i class="fa-solid fa-plane-departure"></i></div>
+              <div class="price-tag">
+                <span class="price">17 €</span>
+                <span class="terms">Tous pays</span>
+              </div>
+            </div>
             <h3>Visas Officiels</h3>
             <p class="subtitle">USA, Inde, Chine, Canada...</p>
             <p class="description">Prise de vue et découpe spécifique aux normes des consulats étrangers.</p>
           </div>
           <div class="card-footer">
-            <div class="price-row">
-              <span class="price">17 €</span>
-              <span class="terms">Tous pays</span>
-            </div>
             <a href="tel:0672901614" class="btn-card-rdv">
               <i class="fa-solid fa-calendar-check"></i> Prendre RDV
             </a>
@@ -172,16 +180,18 @@
         </div>
         <div class="card-body-content">
           <div>
-            <div class="service-icon"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="card-head">
+              <div class="service-icon"><i class="fa-solid fa-user-tie"></i></div>
+              <div class="price-tag">
+                <span class="price">89 €</span>
+                <span class="terms">1 fichier HD</span>
+              </div>
+            </div>
             <h3>Portrait Pro & CV</h3>
             <p class="subtitle">Profil LinkedIn & CV</p>
             <p class="description">Valorisez votre image de marque. Séance de prise de vue en studio avec retouche de qualité.</p>
           </div>
           <div class="card-footer">
-            <div class="price-row">
-              <span class="price">89 €</span>
-              <span class="terms">1 fichier HD</span>
-            </div>
             <a href="tel:0672901614" class="btn-card-rdv">
               <i class="fa-solid fa-calendar-check"></i> Prendre RDV
             </a>
@@ -196,16 +206,18 @@
         </div>
         <div class="card-body-content">
           <div>
-            <div class="service-icon"><i class="fa-solid fa-house"></i></div>
+            <div class="card-head">
+              <div class="service-icon"><i class="fa-solid fa-house"></i></div>
+              <div class="price-tag">
+                <span class="price">49 €</span>
+                <span class="terms">Idéal PMR</span>
+              </div>
+            </div>
             <h3>Studio à domicile</h3>
             <p class="subtitle">Toute photo d'identité</p>
             <p class="description">Vous ne pouvez vous déplacer, optez pour le service à domicile. Déplacement + photo d'identité + impression sur place et remise des photos en main propre immédiatement</p>
           </div>
           <div class="card-footer">
-            <div class="price-row">
-              <span class="price">49 €</span>
-              <span class="terms">Idéal PMR</span>
-            </div>
             <a href="tel:0672901614" class="btn-card-rdv">
               <i class="fa-solid fa-calendar-check"></i> Prendre RDV
             </a>
@@ -257,19 +269,19 @@
         </div>
         <div class="card-body-content">
           <div>
-            <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <div class="card-head">
+              <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <div class="price-tag">
+                <span class="price-prefix">À partir de</span>
+                <span class="price">249 €</span>
+                <span class="terms">Sur mesure</span>
+              </div>
+            </div>
             <h3>Artistique</h3>
-            <p class="subtitle">Portrait & Portfolio Studio</p>
+            <p class="subtitle">Portrait, Portfolio, Artistique, Publicité ...</p>
             <p class="description">Séance photo artistique sur mesure au studio : portrait créatif, mise en lumière soignée et retouche d'art.</p>
           </div>
           <div class="card-footer">
-            <div class="price-row">
-              <div class="price-block">
-                <span class="price-prefix">À partir de</span>
-                <span class="price">249 €</span>
-              </div>
-              <span class="terms">Sur mesure</span>
-            </div>
             <a href="tel:0672901614" class="btn-card-rdv">
               <i class="fa-solid fa-calendar-check"></i> Prendre RDV
             </a>
@@ -439,6 +451,14 @@ padding: 10px;
     background: linear-gradient(135deg, white 0%, rgba(197, 168, 128, 0.05) 100%);
   }
 
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
   .service-icon {
     width: 56px;
     height: 56px;
@@ -449,7 +469,6 @@ padding: 10px;
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
-    margin-bottom: 24px;
     transition: var(--transition-smooth);
   }
 
@@ -486,12 +505,23 @@ padding: 10px;
     margin-top: 10px;
   }
 
-  .price-row {
+  .price-tag {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-top: 1px solid var(--border-color);
-    padding-top: 16px;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.1;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .price-tag .price {
+    font-size: 1.7rem;
+    white-space: nowrap;
+  }
+
+  .price-tag .terms {
+    margin-top: 4px;
+    font-size: 0.72rem;
   }
 
   .btn-card-rdv {
@@ -527,12 +557,6 @@ padding: 10px;
     font-size: 1.8rem;
     font-weight: 800;
     color: var(--primary-color);
-  }
-
-  .price-block {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
   }
 
   .price-prefix {
