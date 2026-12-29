@@ -22,8 +22,8 @@
 </svelte:head>
 
 <Hero />
-<About />
 <Services />
+<About />
 <IdidemBanner />
 <LocalHub />
 <Faq />

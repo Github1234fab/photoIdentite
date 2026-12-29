@@ -312,19 +312,6 @@
     margin-bottom: 12px;
   }
 
-  .tag-icon {
-    width: 44px;
-    height: 44px;
-    background-color: var(--primary-color);
-    color: var(--accent-color);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    flex-shrink: 0;
-  }
-
   .tag-avatar {
     width: 68px;
     height: 68px;
@@ -379,6 +366,9 @@
   }
 
   @media (max-width: 640px) {
+    .hero-section {
+      padding: 110px 0 60px 0;
+    }
     .hero-content h1 {
       font-size: 2.1rem;
     }

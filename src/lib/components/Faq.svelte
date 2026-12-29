@@ -84,6 +84,9 @@
   }
 
   @media (max-width: 768px) {
+    .faq-section {
+      padding: 60px 0;
+    }
     .faq-grid {
       grid-template-columns: 1fr;
       gap: 20px;

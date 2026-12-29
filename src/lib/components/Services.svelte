@@ -778,6 +778,30 @@ padding: 10px;
   }
 
   @media (max-width: 768px) {
+    /* Mobile : on remonte les prix au-dessus de la ligne de flottaison
+       (espacements de section, titre et hauteur d'image réduits) */
+    .services-section {
+      padding: 40px 0 60px;
+    }
+    .section-header {
+      margin-bottom: 24px;
+    }
+    .section-header h2 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+    .section-header p {
+      font-size: 0.95rem;
+    }
+    .card-body-content {
+      padding: 22px 24px;
+    }
+    .card-image-wrapper {
+      max-height: 180px;
+    }
+    .slider-wrapper {
+      height: 180px;
+    }
     .pricing-tips {
       grid-template-columns: 1fr;
       gap: 20px;

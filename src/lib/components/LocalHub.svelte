@@ -190,6 +190,9 @@
   }
 
   @media (max-width: 640px) {
+    .local-hub-section {
+      padding: 50px 0;
+    }
     .priority-grid {
       grid-template-columns: 1fr;
     }

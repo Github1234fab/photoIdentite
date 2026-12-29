@@ -25,9 +25,9 @@
 </svelte:head>
 
 <Hero city={data.ville} intention={data.intention} />
+<Services />
 <LocalDetails city={data.ville} intention={data.intention} />
 <About />
-<Services />
 <IdidemBanner />
 <LocalHub city={data.ville} intention={data.intention} />
 <Faq />

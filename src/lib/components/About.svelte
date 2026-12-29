@@ -154,6 +154,9 @@
   }
 
   @media (max-width: 640px) {
+    .about-section {
+      padding: 60px 0;
+    }
     .highlight{
       font-size: 16px;
     }

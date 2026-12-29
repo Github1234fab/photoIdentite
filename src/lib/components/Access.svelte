@@ -225,6 +225,9 @@
   }
 
   @media (max-width: 640px) {
+    .access-section {
+      padding: 60px 0;
+    }
     .booking-card {
       padding: 24px 16px;
     }
